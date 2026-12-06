@@ -190,10 +190,10 @@ write('guides/index.html', page({
 }));
 for (const g of GUIDES_ZH) {
   write(`guides/${g.slug}/index.html`, page({
-    path: `/guides/${g.slug}/`, active: 'guides', ld: { '@context': 'https://schema.org', '@type': 'TechArticle', headline: g.title, dateModified: UPDATED, inLanguage: 'zh-CN' },
+    path: `/guides/${g.slug}/`, active: 'guides', ld: { '@context': 'https://schema.org', '@type': 'TechArticle', headline: g.title, dateModified: g.updated || UPDATED, inLanguage: 'zh-CN' },
     title: g.title + ' · VAKSEL', desc: g.desc,
     body: `<main class="wrap doc">${crumbs([['/', '首页'], ['/guides/', '修复指南'], [null, g.name]])}
-<h1>${esc(g.title)}</h1><p class="upd">更新于 ${UPDATED}</p>
+<h1>${esc(g.title)}</h1><p class="upd">更新于 ${g.updated || UPDATED}</p>
 ${g.body}
 <h2>参考来源</h2><ul class="src">${g.sources.map(([u, t]) => `<li><a href="${u}" rel="nofollow noopener" target="_blank">${esc(t)} ↗</a></li>`).join('')}</ul>
 <div style="margin-top:28px">${checkBox('修完再测一次')}</div>
@@ -311,6 +311,7 @@ write('pricing/index.html', page({
     <input name="site" placeholder="主要网站（选填）" aria-label="主要网站（选填）" autocapitalize="off" spellcheck="false">
     <label class="wlplug"><input type="checkbox" name="watch" value="1"> 现在就开始监控这个网站，早期体验期间免费（会先发一封确认邮件）</label>
     <label class="wlplug"><input type="checkbox" name="plugin" value="1"> 我愿意装一个插件或 Worker 片段，查看真实 AI 爬虫的访问记录</label>
+    <label class="wlplug"><input type="checkbox" name="traffic" value="1"> 我想在每周邮件里看到 ChatGPT 等 AI 助手带来的访问量（只读连接 Google Analytics 4）</label>
     <input name="hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <input type="hidden" name="lang" value="zh">
     <button class="btn">加入</button>

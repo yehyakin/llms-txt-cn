@@ -206,6 +206,32 @@ Disallow: /</pre>
 <h2>4. 重新检测</h2>
 <p>改完再跑一次检测，确认 AI 搜索各行显示“能进”。</p>`,
     sources: [['https://cloud.baidu.com/doc/CDN/s/Ujwvyep4z', '百度智能云文档：CDN 设置防盗链（含 User-Agent 黑白名单匹配规则）'], ['https://cloud.baidu.com/doc/WAF/s/nlvf00cp9', '百度智能云文档：WAF Bot 防护配置'], ['https://cloud.baidu.com/doc/WAF/s/4meshgwm8', '百度智能云文档：Bot 防护最佳实践'], ['https://openai.com/searchbot.json', 'OpenAI：OAI-SearchBot IP 段']]
+  },
+  {
+    slug: 'ga4-ai-traffic', name: 'GA4：AI 流量', extra: true, updated: '2026-12-07',
+    title: '在 Google Analytics 4 里看 ChatGPT、Perplexity 等 AI 带来的访问',
+    desc: 'GA4 已有“AI Assistant”渠道。它算什么、漏什么（Google AI 概览），以及怎样用自定义渠道组补上豆包、Kimi 等它没列的助手。',
+    body: `
+<p class="lead l">AI 搜索爬虫能进来只是第一步，第二步是这些回答有没有给你带来访客。Google Analytics 4 可以免费看到，但有两点要注意。</p>
+<h2>1. 先看内置的 AI Assistant 渠道</h2>
+<p>GA4 的默认渠道组现在有 <b>AI Assistant</b>：来自 ChatGPT、Gemini、DeepSeek、Copilot、Grok 等来源的访问。来源网址命中 Google 的 AI 助手列表时，媒介会被设为 <code>ai-assistant</code>。打开 <b>报告 → 获客 → 流量获取</b>，找这一行。</p>
+<div class="callout"><b>它不算什么。</b>Google 写明这个渠道不包括自家的 <b>AI 概览（AI Overviews）和 AI 模式</b>，这些点击仍算在自然搜索里，GA4 分不出来。Google 也没公布完整的助手列表，你关心的国内助手要自己在“来源”列里核对。</div>
+<h2>2. ChatGPT 的访问怎么标记</h2>
+<p>OpenAI 的发布者 FAQ 写过：ChatGPT 会在引荐链接里“自动加上 UTM 参数 <code>utm_source=chatgpt.com</code>”。这个页面现在已跳转到别处，引文来自 2026 年 10 月 4 日的存档。在 GA4 里按 <b>会话来源</b> 筛 <code>chatgpt.com</code> 即可。</p>
+<h2>3. 用自定义渠道组完整统计</h2>
+<ol><li><b>管理 → 数据显示 → 渠道组</b>（需要“编辑者”及以上权限）。标准媒体资源最多 2 个自定义渠道组，每组最多 50 个渠道。</li>
+<li><b>创建新渠道组</b>，它会先复制一份默认渠道组。</li>
+<li><b>添加新渠道</b>，命名为 <i>AI 助手</i>，条件选 <b>来源</b> → <b>与正则表达式匹配</b>：</li></ol>
+<pre>.*(chatgpt|openai|perplexity|claude\.ai|gemini\.google|copilot\.microsoft|deepseek|grok|kimi|moonshot|doubao|yuanbao|tongyi|qianwen|mistral).*</pre>
+<ol start="4"><li>点 <b>重新排序</b>，把它放到 <b>引荐（Referral）</b> 之上（需要的话也可以放到自然搜索之上）。GA4 会把每次访问归到第一个匹配的渠道。</li>
+<li><b>保存渠道组</b>。它对历史数据同样生效。在“流量获取”报告里把维度切到这个渠道组。</li></ol>
+<p>Google 帮助页的示例正则以 <code>^.*ai|</code> 开头，这一项会匹配任何含“ai”的来源（比如网页邮箱），所以我们改成逐个写名字。豆包、元宝、Kimi 等国内助手的来源域名请先在自己报告的“来源”列里确认，再保存。</p>
+<h2>4. 仍然看不到的部分</h2>
+<ul><li>在 App 内打开或复制粘贴的链接，常常不带来源，会算进 <b>直接访问</b>。</li>
+<li>回答里提到你的品牌但没人点击，分析工具里完全看不到。</li></ul>
+<h2>5. 一点 AI 流量都没有？</h2>
+<p>如果你的页面从来没出现在这些来源里，先确认爬虫进得来。CDN 或防火墙拒绝 OAI-SearchBot、PerplexityBot，即使 robots.txt 允许，你也进不了这些回答。</p>`,
+    sources: [['https://support.google.com/analytics/answer/9756891', 'Google Analytics 帮助：默认渠道组（AI Assistant）'], ['https://support.google.com/analytics/answer/13051316', 'Google Analytics 帮助：自定义渠道组'], ['https://web.archive.org/web/20261004224023/https:/help.openai.com/en/articles/12627856-publishers-and-developers-faq', 'OpenAI 帮助中心：Publishers and Developers FAQ（2026-10-04 存档）']]
   }
 ];
 
