@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>在 Google Analytics 4 里看 ChatGPT、Perplexity 等 AI 带来的访问 · VAKSEL</title>
+<meta name="description" content="GA4 已有“AI Assistant”渠道。它算什么、漏什么（Google AI 概览），以及怎样用自定义渠道组补上豆包、Kimi 等它没列的助手。">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://cetxt.com/guides/ga4-ai-traffic/">
+<link rel="alternate" hreflang="zh-CN" href="https://cetxt.com/guides/ga4-ai-traffic/"><link rel="alternate" hreflang="en" href="https://vaksel.com/guides/ga4-ai-traffic/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="VAKSEL"><meta property="og:title" content="在 Google Analytics 4 里看 ChatGPT、Perplexity 等 AI 带来的访问 · VAKSEL"><meta property="og:description" content="GA4 已有“AI Assistant”渠道。它算什么、漏什么（Google AI 概览），以及怎样用自定义渠道组补上豆包、Kimi 等它没列的助手。"><meta property="og:url" content="https://cetxt.com/guides/ga4-ai-traffic/"><meta property="og:image" content="https://cetxt.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/en/brand/vaksel-favicon.svg" type="image/svg+xml"><link rel="icon" href="/en/brand/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/en/brand/apple-touch-icon.png">
+<link rel="preload" href="/en/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/en/fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/en/app.css"><link rel="stylesheet" href="/en/home-dark.css"><link rel="stylesheet" href="/en/inner.css"><script>try{if(localStorage.getItem('vk-theme')==='light'){document.documentElement.classList.add('lt');document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"在 Google Analytics 4 里看 ChatGPT、Perplexity 等 AI 带来的访问","dateModified":"2026-12-07","inLanguage":"zh-CN"}</script>
+</head><body class="zh dk in">
+<a class="skip" href="#main">跳到正文</a>
+<nav class="nav" aria-label="主导航"><div class="wrap">
+  <a class="logo" href="/" aria-label="VAKSEL 中文版首页"><img class="lg-d" src="/en/brand/vaksel-horizontal-reverse.svg" alt="VAKSEL" width="164" height="31"><img class="lg-l" src="/en/brand/vaksel-horizontal-primary.svg" alt="VAKSEL" width="164" height="31"><span class="zhtag">中文版</span></a>
+  <div class="links" id="navlinks">
+    <a class="n on" href="/guides/" aria-current="page">修复指南</a>
+    <a class="n" href="/bots/">AI 爬虫</a>
+    <a class="n" href="/tools/">llms.txt 工具</a>
+    <a class="n" href="/survey/">普查报告</a>
+    <a class="n" href="/pricing/">监控</a>
+    <a class="n lang" href="https://vaksel.com/guides/ga4-ai-traffic/" hreflang="en" lang="en">EN</a>
+    <button class="n thm" type="button" aria-label="切换外观" title="浅色 / 深色"><svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+  <button class="menu" type="button" aria-label="菜单" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+</div></nav>
+<script>(()=>{const n=document.currentScript.previousElementSibling,b=n.querySelector('.menu');b.onclick=()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})})();(()=>{const b=document.querySelector('.thm'),r=document.documentElement,m=document.querySelector('meta[name=theme-color]');const set=l=>{r.classList.toggle('lt',l);b.setAttribute('aria-pressed',l);m&&(m.content=l?'#ffffff':'#0a0a0a');try{localStorage.setItem('vk-theme',l?'light':'dark')}catch(e){}};b.setAttribute('aria-pressed',r.classList.contains('lt'));b.onclick=()=>set(!r.classList.contains('lt'))})()</script>
+<main id="main" tabindex="-1" class="wrap doc"><div class="crumb"><a href="/">首页</a> <span>/</span> <a href="/guides/">修复指南</a> <span>/</span> GA4：AI 流量</div>
+<h1>在 Google Analytics 4 里看 ChatGPT、Perplexity 等 AI 带来的访问</h1><p class="upd">更新于 2026-12-07</p>
+
+<p class="lead l">AI 搜索爬虫能进来只是第一步，第二步是这些回答有没有给你带来访客。Google Analytics 4 可以免费看到，但有两点要注意。</p>
+<h2>1. 先看内置的 AI Assistant 渠道</h2>
+<p>GA4 的默认渠道组现在有 <b>AI Assistant</b>：来自 ChatGPT、Gemini、DeepSeek、Copilot、Grok 等来源的访问。来源网址命中 Google 的 AI 助手列表时，媒介会被设为 <code>ai-assistant</code>。打开 <b>报告 → 获客 → 流量获取</b>，找这一行。</p>
+<div class="callout"><b>它不算什么。</b>Google 写明这个渠道不包括自家的 <b>AI 概览（AI Overviews）和 AI 模式</b>，这些点击仍算在自然搜索里，GA4 分不出来。Google 也没公布完整的助手列表，你关心的国内助手要自己在“来源”列里核对。</div>
+<h2>2. ChatGPT 的访问怎么标记</h2>
+<p>OpenAI 的发布者 FAQ 写过：ChatGPT 会在引荐链接里“自动加上 UTM 参数 <code>utm_source=chatgpt.com</code>”。这个页面现在已跳转到别处，引文来自 2026 年 10 月 4 日的存档。在 GA4 里按 <b>会话来源</b> 筛 <code>chatgpt.com</code> 即可。</p>
+<h2>3. 用自定义渠道组完整统计</h2>
+<ol><li><b>管理 → 数据显示 → 渠道组</b>（需要“编辑者”及以上权限）。标准媒体资源最多 2 个自定义渠道组，每组最多 50 个渠道。</li>
+<li><b>创建新渠道组</b>，它会先复制一份默认渠道组。</li>
+<li><b>添加新渠道</b>，命名为 <i>AI 助手</i>，条件选 <b>来源</b> → <b>与正则表达式匹配</b>：</li></ol>
+<pre>.*(chatgpt|openai|perplexity|claude.ai|gemini.google|copilot.microsoft|deepseek|grok|kimi|moonshot|doubao|yuanbao|tongyi|qianwen|mistral).*</pre>
+<ol start="4"><li>点 <b>重新排序</b>，把它放到 <b>引荐（Referral）</b> 之上（需要的话也可以放到自然搜索之上）。GA4 会把每次访问归到第一个匹配的渠道。</li>
+<li><b>保存渠道组</b>。它对历史数据同样生效。在“流量获取”报告里把维度切到这个渠道组。</li></ol>
+<p>Google 帮助页的示例正则以 <code>^.*ai|</code> 开头，这一项会匹配任何含“ai”的来源（比如网页邮箱），所以我们改成逐个写名字。豆包、元宝、Kimi 等国内助手的来源域名请先在自己报告的“来源”列里确认，再保存。</p>
+<h2>4. 仍然看不到的部分</h2>
+<ul><li>在 App 内打开或复制粘贴的链接，常常不带来源，会算进 <b>直接访问</b>。</li>
+<li>回答里提到你的品牌但没人点击，分析工具里完全看不到。</li></ul>
+<h2>5. 一点 AI 流量都没有？</h2>
+<p>如果你的页面从来没出现在这些来源里，先确认爬虫进得来。CDN 或防火墙拒绝 OAI-SearchBot、PerplexityBot，即使 robots.txt 允许，你也进不了这些回答。</p>
+<h2>参考来源</h2><ul class="src"><li><a href="https://support.google.com/analytics/answer/9756891" rel="nofollow noopener" target="_blank">Google Analytics 帮助：默认渠道组（AI Assistant） ↗</a></li><li><a href="https://support.google.com/analytics/answer/13051316" rel="nofollow noopener" target="_blank">Google Analytics 帮助：自定义渠道组 ↗</a></li><li><a href="https://web.archive.org/web/20261004224023/https:/help.openai.com/en/articles/12627856-publishers-and-developers-faq" rel="nofollow noopener" target="_blank">OpenAI 帮助中心：Publishers and Developers FAQ（2026-10-04 存档） ↗</a></li></ul>
+<div style="margin-top:28px">
+<div class="cta mini"><div><h3>修完再测一次</h3><p>免费，无需注册。我们以 18 种不同身份请求你的首页，告诉你每个请求拿到了什么。</p></div>
+<form class="field inv" data-check autocomplete="off"><input placeholder="你的域名，例如 example.com" aria-label="域名" spellcheck="false" autocapitalize="off"><button class="btn">检测</button></form></div></div>
+<p class="more">其他指南：<a href="/guides/cloudflare/">Cloudflare</a> · <a href="/guides/cloudfront/">CloudFront / AWS WAF</a> · <a href="/guides/wordpress/">WordPress</a> · <a href="/guides/shopify/">Shopify</a> · <a href="/guides/edgeone/">腾讯云 EdgeOne</a> · <a href="/guides/aliyun/">阿里云 ESA / CDN</a> · <a href="/guides/baota/">宝塔面板</a> · <a href="/guides/baidu/">百度智能云 CDN / WAF</a></p>
+</main><script>
+document.querySelectorAll('[data-check]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();let v=(f.querySelector('input').value||'').trim().toLowerCase().replace(/^https?:\/\//,'').split(/[\/?#]/)[0];if(/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(v))location.href='/report/'+v;else{f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}}));
+</script>
+<footer><div class="wrap fgrid">
+  <div class="fbrand"><a class="logo" href="/"><img class="lg-d" src="/en/brand/vaksel-horizontal-reverse.svg" alt="VAKSEL" width="164" height="31" loading="lazy"><img class="lg-l" src="/en/brand/vaksel-horizontal-primary.svg" alt="VAKSEL" width="164" height="31" loading="lazy"><span class="zhtag">中文版</span></a><p>AI 搜索到底能不能访问你的网站？免费检测 robots.txt、防火墙和 CDN 拦截。</p></div>
+  <div><h2 class="fh">产品</h2><a href="/">可访问性检测</a><a href="/pricing/">监控（早期体验）</a><a href="/research/">研究方法</a><a href="/tools/">llms.txt 工具</a></div>
+  <div><h2 class="fh">修复指南</h2><a href="/guides/cloudflare/">Cloudflare</a><a href="/guides/cloudfront/">CloudFront / AWS WAF</a><a href="/guides/wordpress/">WordPress</a><a href="/guides/shopify/">Shopify</a><a href="/guides/edgeone/">腾讯云 EdgeOne</a><a href="/guides/aliyun/">阿里云 ESA</a><a href="/guides/baota/">宝塔面板</a><a href="/guides/baidu/">百度智能云</a></div>
+  <div><h2 class="fh">资料</h2><a href="/bots/">AI 爬虫百科</a><a href="/bots/changelog/">爬虫变更日志</a><a href="/survey/">中文大站普查</a><a href="/guide/what-is-llms-txt/">llms.txt 是什么</a><a href="/faq/">常见问题</a></div>
+  <div class="fsmall"><span>© 2026 VAKSEL · cetxt.com 是 VAKSEL 中文版</span><a href="/privacy/">隐私</a><a href="/terms/">条款</a><a href="/contact/">联系</a><a href="https://vaksel.com/guides/ga4-ai-traffic/" hreflang="en" lang="en">English</a><span>我们不保存你检测的域名和 IP。</span></div>
+</div></footer>
+</body></html>

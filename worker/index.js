@@ -163,9 +163,9 @@ async function waitlist(request, env) {
   const site = cleanDomain(String(b.site || '')) || '';
   const now = new Date().toISOString();
   const lang = b.lang === 'zh' ? 'zh' : 'en';
-  const rec = { email, plan, site, lang, plugin: !!b.plugin, at: now, country: (request.cf && request.cf.country) || '', host: new URL(request.url).hostname };
+  const rec = { email, plan, site, lang, plugin: !!b.plugin, traffic: !!b.traffic, at: now, country: (request.cf && request.cf.country) || '', host: new URL(request.url).hostname };
   const isNew = !(await env.WAITLIST.get('wl:' + email));
-  await env.WAITLIST.put('wl:' + email, JSON.stringify(rec), { metadata: { plan, at: now } });
+  await env.WAITLIST.put('wl:' + email, JSON.stringify(rec), { metadata: { plan, at: now, t: b.traffic ? 1 : 0 } });
   if (isNew && env.RESEND_KEY) { try { await sendMail(env, email, confirmEmail(plan, site, lang)); } catch (e) {} }
   // 勾选“现在就开始监控”：另发一封双重确认邮件
   let watch = null;

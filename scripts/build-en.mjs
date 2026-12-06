@@ -275,6 +275,32 @@ Disallow: /</pre>
 <h2>3. Make product pages readable</h2>
 <p>Most AI crawlers don't run JavaScript. If the report shows little text without JavaScript, check that product titles, prices and descriptions are in the theme's HTML rather than injected by apps after the page loads.</p>`,
     sources: [['https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt', 'Shopify Help: Editing robots.txt.liquid']]
+  },
+  {
+    slug: 'ga4-ai-traffic', name: 'GA4: AI traffic', extra: true, updated: '2026-12-07',
+    title: 'How to see ChatGPT, Perplexity and other AI traffic in Google Analytics 4',
+    desc: 'GA4 now has an AI Assistant channel. What it counts, what it misses (Google AI Overviews), and a custom channel group for the assistants it leaves out.',
+    body: `
+<p class="lead l">Being reachable by AI search crawlers is the first step. The second is whether those answers send you visitors. Google Analytics 4 can show that for free, with two caveats.</p>
+<h2>1. Start with the built-in AI Assistant channel</h2>
+<p>GA4's default channel group now includes <b>AI Assistant</b>: visits from sources like ChatGPT, Gemini, DeepSeek, Copilot or Grok. Google sets the medium to <code>ai-assistant</code> when the referrer matches its list of AI assistants. Open <b>Reports → Acquisition → Traffic acquisition</b> and look for the row.</p>
+<div class="callout"><b>What it leaves out.</b> Google says the channel excludes its own <b>AI Overviews and AI Mode</b>. Those clicks stay in Organic Search, and GA4 can't separate them. Google doesn't publish the full list of assistants, so check the Source column for the ones you care about.</div>
+<h2>2. Check how ChatGPT visits are tagged</h2>
+<p>OpenAI's publisher FAQ said ChatGPT “automatically includes the UTM parameter <code>utm_source=chatgpt.com</code> in referral URLs”. That page now redirects elsewhere; the quote is from the archived copy of October 4, 2026. In GA4, filter <b>Session source</b> for <code>chatgpt.com</code>.</p>
+<h2>3. Add a custom channel group for full control</h2>
+<ol><li><b>Admin → Data display → Channel groups</b> (you need Editor access or above). Standard properties can have 2 custom groups of up to 50 channels.</li>
+<li><b>Create new channel group</b>. It starts as a copy of the default group.</li>
+<li><b>Add new channel</b>, name it <i>AI assistants</i>, condition <b>Source</b> → <b>matches regex</b>:</li></ol>
+<pre>.*(chatgpt|openai|perplexity|claude\.ai|gemini\.google|copilot\.microsoft|deepseek|grok|kimi|moonshot|doubao|yuanbao|tongyi|qianwen|mistral).*</pre>
+<ol start="4"><li><b>Reorder</b> so the channel sits above <b>Referral</b> (and above Organic Search if you want). GA4 puts each visit in the first channel it matches.</li>
+<li><b>Save group</b>. It applies to past data too. Pick it as the dimension in Traffic acquisition.</li></ol>
+<p>Google's help page has an example regex starting with <code>^.*ai|</code>. That alternative matches any source containing “ai”, such as webmail, so we use named sources instead. Before you save, compare the regex with the Source values in your own report.</p>
+<h2>4. What you still won't see</h2>
+<ul><li>Links opened inside apps, or copied and pasted, often arrive with no referrer and land in <b>Direct</b>.</li>
+<li>Answers that name your brand without a click don't show up in analytics at all.</li></ul>
+<h2>5. No AI traffic at all?</h2>
+<p>If your pages never show up as a source, first make sure the crawlers can reach them. A CDN or firewall rule that rejects OAI-SearchBot or PerplexityBot keeps you out of those answers, even when robots.txt allows them.</p>`,
+    sources: [['https://support.google.com/analytics/answer/9756891', 'Google Analytics Help: Default channel group (AI Assistant)'], ['https://support.google.com/analytics/answer/13051316', 'Google Analytics Help: Custom channel groups'], ['https://web.archive.org/web/20261004224023/https:/help.openai.com/en/articles/12627856-publishers-and-developers-faq', 'OpenAI Help Center: Publishers and Developers FAQ (archived October 4, 2026)']]
   }
 ];
 const guideCards = GUIDES.map((g) => `<a class="bcard g" href="/en/guides/${g.slug}/"><div class="bt">${esc(g.name)}</div><p>${esc(g.desc)}</p></a>`).join('');
@@ -295,7 +321,7 @@ for (const g of GUIDES) {
     path: `/en/guides/${g.slug}/`, active: 'guides', ld,
     title: g.title + ' · VAKSEL', desc: g.desc,
     body: `<main class="wrap doc">${crumbs([['/en/', 'Home'], ['/en/guides/', 'Fix guides'], [null, g.name]])}
-<h1>${esc(g.title)}</h1><p class="upd">Updated ${UPDATED}</p>
+<h1>${esc(g.title)}</h1><p class="upd">Updated ${g.updated || UPDATED}</p>
 ${g.body}
 <h2>Sources</h2><ul class="src">${g.sources.map(([u, t]) => `<li><a href="${u}" rel="nofollow noopener" target="_blank">${esc(t)} ↗</a></li>`).join('')}</ul>
 <div style="margin-top:28px">${checkBox('Re-test your site')}</div>
@@ -340,6 +366,7 @@ out.push(write('en/pricing/index.html', page({
     <input name="site" placeholder="Main site (optional)" aria-label="Main site (optional)" autocapitalize="off" spellcheck="false">
     <label class="wlplug"><input type="checkbox" name="watch" value="1"> Start monitoring this site now, free during early access (we’ll email you a link to confirm)</label>
     <label class="wlplug"><input type="checkbox" name="plugin" value="1"> I’d install a plugin or Worker snippet to see real AI crawler visits</label>
+    <label class="wlplug"><input type="checkbox" name="traffic" value="1"> I’d like visits from ChatGPT and other AI assistants in my weekly email (read-only Google Analytics 4 connection)</label>
     <input name="hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <button class="btn">Join the list</button>
   </form><p class="wlmsg" id="wlmsg" role="status"></p></div>
@@ -506,7 +533,7 @@ const homeBody = `<header class="hero"><div class="hbg" aria-hidden="true"><div 
   <p class="lab">Found in our sample</p><p class="lsub">Sites where robots.txt and the firewall disagree. Each card runs a fresh check.</p>
   <div class="qcards">${SAMPLE.map(([d, t, cdn, w], i) => `<a class="qc tk${i === 1 ? ' g2' : ''}" href="/en/report/${d}"><div class="qh"><b>${d}</b><span>${t}</span></div><p>${w}</p><div class="qf"><span>${cdn}</span><span>Nov 1, 2026</span></div></a>`).join('')}</div>
   <p class="lab" style="margin-top:56px">Fix guides</p><p class="lsub">Fix it where the block is.</p>
-  <div class="qcards g4">${GUIDES.map((g, i) => `<a class="qc tk gd${i === 2 ? ' g2' : ''}" href="/en/guides/${g.slug}/"><div class="gmk">${MARK({ cloudfront: 'amazonwebservices' }[g.slug] || g.slug)}</div><div class="qh"><b>${esc(g.name)}</b><span>Guide</span></div><p>${esc(g.desc.split('. ')[0].replace(/\.$/, ''))}.</p><div class="qf"><span>Read the guide →</span></div></a>`).join('')}</div>
+  <div class="qcards g4">${GUIDES.filter((g) => !g.extra).map((g, i) => `<a class="qc tk gd${i === 2 ? ' g2' : ''}" href="/en/guides/${g.slug}/"><div class="gmk">${MARK({ cloudfront: 'amazonwebservices' }[g.slug] || g.slug)}</div><div class="qh"><b>${esc(g.name)}</b><span>Guide</span></div><p>${esc(g.desc.split('. ')[0].replace(/\.$/, ''))}.</p><div class="qf"><span>Read the guide →</span></div></a>`).join('')}</div>
 </div></section>
 
 <section class="sec tight faqs"><div class="wrap fqg"><div><p class="kick">FAQ</p><h2>Questions</h2><p class="sub">How the check works, and what it can’t see.</p></div><div class="faq">${HOME_FAQ.map(([q, a], i) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
