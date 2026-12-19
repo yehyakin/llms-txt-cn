@@ -38,6 +38,21 @@ async function brandRewrite(resp, indexable) {
   return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: h });
 }
 
+
+/* Umami（自建 umami.kin3.net）：按 Host 选站点 ID，只给 text/html 注入；workers.dev 预览与 lab 不注入。
+ * 报告页 /report/<domain> 与所有 query 在 before-send 里脱敏为 /report，不记录被查询的域名。 */
+const UMAMI = { 'cetxt.com': '3a06af3f-999b-4956-a6af-8760b6a03ed3', 'vaksel.com': '8ef0e0f0-75a6-4909-aa99-610f64bbe70c' };
+const UMAMI_FN = '<script>window.vkUmami=function(t,p){var f=function(u){if(!u)return u;try{var x=new URL(u,location.origin);if(x.hostname!==location.hostname)return u;if(/^\\/(en\\/)?report(\\/|$)/.test(x.pathname))x.pathname="/report";x.search="";x.hash="";return x.toString()}catch(e){return u}};if(p){if(/^\\/(en\\/)?report(\\/|$)/.test(location.pathname))p.title="Report";p.url=f(p.url);p.referrer=f(p.referrer)}return p};</script>';
+export function withUmami(resp, host) {
+  const id = UMAMI[host];
+  if (!id || typeof HTMLRewriter === 'undefined' || !/^text\/html/.test(resp.headers.get('content-type') || '')) return resp;
+  const tag = UMAMI_FN + '<script defer src="https://umami.kin3.net/metrics.js" data-website-id="' + id + '" data-domains="' + host + '" data-before-send="vkUmami" data-exclude-search="true"></script>';
+  return new HTMLRewriter()
+    .on('script[data-website-id]', { element(e) { if (/umami\.kin3\.net/.test(e.getAttribute('src') || '')) e.remove(); } })
+    .on('head', { element(e) { e.append(tag, { html: true }); } })
+    .transform(resp);
+}
+
 const api = createApi({ ROBOTS, AIAUDIT });
 
 function secure(resp, status) {
@@ -86,7 +101,7 @@ export default {
         u0.pathname = '/en' + u0.pathname;
         const r = await route(new Request(u0.toString(), request), env, ctx, '');
         // INDEX_SITE=1：品牌域名的内容页放开收录（报告页仍由 INDEX_REPORTS 单独控制）
-        return brandRewrite(r, env.INDEX_SITE === '1' && !u0.pathname.startsWith('/en/report'));
+        return withUmami(await brandRewrite(r, env.INDEX_SITE === '1' && !u0.pathname.startsWith('/en/report')), 'vaksel.com');
       }
     }
     const u1 = new URL(request.url);
@@ -95,7 +110,7 @@ export default {
       if (u1.pathname === '/en' || (u1.pathname.startsWith('/en/') && !/\.[a-z0-9]+$/i.test(u1.pathname))) return Response.redirect('https://vaksel.com' + (u1.pathname.slice(3) || '/') + u1.search, 301);
       const r = await route(request, env, ctx, '/en');
       // INDEX_SITE=1：中文内容页放开收录（报告页仍由 INDEX_REPORTS 单独控制）
-      return env.INDEX_SITE === '1' && !u1.pathname.startsWith('/report') && !u1.pathname.startsWith('/api/') ? zhIndex(r) : r;
+      return withUmami(env.INDEX_SITE === '1' && !u1.pathname.startsWith('/report') && !u1.pathname.startsWith('/api/') ? await zhIndex(r) : r, 'cetxt.com');
     }
     return route(request, env, ctx, '/en');
   },
