@@ -689,7 +689,7 @@ out.push(write('en/research/index.html', page({
 /* ---------- 隐私 / 条款 / 联系 ---------- */
 const legal = (path, title, desc, h1, html) => out.push(write(path.slice(1) + 'index.html', page({ path, title, desc, body: `<main class="wrap doc">${crumbs([['/en/', 'Home'], [null, h1]])}<h1>${h1}</h1><p class="upd">Last updated ${UPDATED}</p>${html}</main>` })));
 legal('/en/privacy/', 'Privacy policy · VAKSEL', 'What VAKSEL collects when you run a check or join the early-access list, and what it does not.', 'Privacy policy', `
-<p class="lead l">We collect as little as we can. Running a check needs no account, sets no cookies and uses no analytics or ad trackers.</p>
+<p class="lead l">We collect as little as we can. Running a check needs no account, sets no cookies and uses no ad trackers. We count page visits with a self-hosted Umami instance, which sets no cookies and does not identify you; report pages are counted as /report, without the domain you checked.</p>
 <h2>When you check a domain</h2>
 <ul><li>Our servers request public files from that domain: <code>robots.txt</code>, <code>llms.txt</code> and the homepage. Those requests come from us, not from your browser.</li>
 <li>We don't store the domains you check or your IP address. Your IP address is used for a moment to rate-limit requests, then discarded.</li>
